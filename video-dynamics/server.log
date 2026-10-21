@@ -1,0 +1,471 @@
+ * Serving Flask app 'app'
+ * Debug mode: on
+[31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on http://127.0.0.1:8000
+[33mPress CTRL+C to quit[0m
+ * Restarting with stat
+ * Debugger is active!
+ * Debugger PIN: 456-854-517
+127.0.0.1 - - [10/Oct/2026 22:42:26] "GET /api/health HTTP/1.1" 200 -
+127.0.0.1 - - [10/Oct/2026 22:42:26] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [10/Oct/2026 22:42:26] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [10/Oct/2026 22:43:37] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [10/Oct/2026 22:43:37] "GET /api/health HTTP/1.1" 200 -
+127.0.0.1 - - [10/Oct/2026 22:43:37] "GET /api/styles HTTP/1.1" 200 -
+127.0.0.1 - - [10/Oct/2026 22:44:18] "POST /api/analyze HTTP/1.1" 200 -
+[h264 @ 0xa47979c00] mmco: unref short failure
+[h264 @ 0xa47979c00] mmco: unref short failure
+[h264 @ 0xa47979c00] mmco: unref short failure
+127.0.0.1 - - [10/Oct/2026 22:46:38] "POST /api/export_frames HTTP/1.1" 200 -
+127.0.0.1 - - [10/Oct/2026 22:46:53] "POST /api/analyze_image HTTP/1.1" 200 -
+127.0.0.1 - - [10/Oct/2026 22:47:06] "POST /api/analyze_image HTTP/1.1" 200 -
+127.0.0.1 - - [10/Oct/2026 22:47:18] "POST /api/analyze_image HTTP/1.1" 200 -
+127.0.0.1 - - [10/Oct/2026 22:47:37] "POST /api/analyze_image HTTP/1.1" 200 -
+127.0.0.1 - - [10/Oct/2026 22:48:06] "POST /api/analyze_image HTTP/1.1" 200 -
+127.0.0.1 - - [10/Oct/2026 22:48:30] "POST /api/analyze_image HTTP/1.1" 200 -
+127.0.0.1 - - [10/Oct/2026 22:48:48] "POST /api/analyze_image HTTP/1.1" 200 -
+127.0.0.1 - - [10/Oct/2026 22:48:59] "POST /api/analyze_image HTTP/1.1" 200 -
+127.0.0.1 - - [10/Oct/2026 22:49:30] "POST /api/analyze_image HTTP/1.1" 200 -
+127.0.0.1 - - [10/Oct/2026 22:49:40] "POST /api/analyze_image HTTP/1.1" 200 -
+127.0.0.1 - - [10/Oct/2026 22:49:49] "POST /api/analyze_image HTTP/1.1" 200 -
+127.0.0.1 - - [10/Oct/2026 22:50:13] "POST /api/analyze_image HTTP/1.1" 200 -
+127.0.0.1 - - [10/Oct/2026 22:50:41] "POST /api/analyze_image HTTP/1.1" 200 -
+127.0.0.1 - - [10/Oct/2026 22:50:59] "POST /api/analyze_image HTTP/1.1" 200 -
+127.0.0.1 - - [10/Oct/2026 22:51:17] "POST /api/analyze_image HTTP/1.1" 200 -
+127.0.0.1 - - [10/Oct/2026 22:51:24] "POST /api/analyze_image HTTP/1.1" 200 -
+127.0.0.1 - - [10/Oct/2026 22:51:39] "POST /api/analyze_image HTTP/1.1" 200 -
+127.0.0.1 - - [10/Oct/2026 22:51:47] "POST /api/analyze_image HTTP/1.1" 200 -
+127.0.0.1 - - [10/Oct/2026 22:52:12] "POST /api/analyze_image HTTP/1.1" 200 -
+127.0.0.1 - - [10/Oct/2026 22:53:47] "POST /api/analyze_image HTTP/1.1" 200 -
+127.0.0.1 - - [10/Oct/2026 22:54:04] "POST /api/analyze_image HTTP/1.1" 200 -
+127.0.0.1 - - [10/Oct/2026 22:54:27] "POST /api/analyze_image HTTP/1.1" 200 -
+127.0.0.1 - - [10/Oct/2026 22:54:58] "POST /api/analyze_image HTTP/1.1" 200 -
+127.0.0.1 - - [10/Oct/2026 22:55:05] "POST /api/analyze_image HTTP/1.1" 200 -
+127.0.0.1 - - [10/Oct/2026 22:55:29] "POST /api/analyze_image HTTP/1.1" 200 -
+127.0.0.1 - - [10/Oct/2026 22:55:59] "POST /api/analyze_image HTTP/1.1" 200 -
+127.0.0.1 - - [10/Oct/2026 22:56:18] "POST /api/analyze_image HTTP/1.1" 200 -
+127.0.0.1 - - [10/Oct/2026 22:56:31] "POST /api/analyze_image HTTP/1.1" 200 -
+127.0.0.1 - - [10/Oct/2026 22:56:40] "POST /api/analyze_image HTTP/1.1" 200 -
+127.0.0.1 - - [10/Oct/2026 22:57:01] "POST /api/analyze_image HTTP/1.1" 200 -
+127.0.0.1 - - [10/Oct/2026 22:57:21] "POST /api/analyze_image HTTP/1.1" 200 -
+127.0.0.1 - - [10/Oct/2026 22:57:47] "POST /api/analyze_image HTTP/1.1" 200 -
+127.0.0.1 - - [10/Oct/2026 22:58:05] "POST /api/analyze_image HTTP/1.1" 200 -
+127.0.0.1 - - [10/Oct/2026 22:58:28] "POST /api/analyze_image HTTP/1.1" 200 -
+127.0.0.1 - - [10/Oct/2026 22:58:58] "POST /api/analyze_image HTTP/1.1" 200 -
+127.0.0.1 - - [10/Oct/2026 22:59:26] "POST /api/analyze_image HTTP/1.1" 200 -
+127.0.0.1 - - [10/Oct/2026 22:59:45] "POST /api/analyze_image HTTP/1.1" 200 -
+127.0.0.1 - - [10/Oct/2026 22:59:52] "[35m[1mPOST /api/analyze_image HTTP/1.1[0m" 502 -
+127.0.0.1 - - [10/Oct/2026 23:00:05] "POST /api/analyze_image HTTP/1.1" 200 -
+127.0.0.1 - - [10/Oct/2026 23:00:14] "POST /api/analyze_image HTTP/1.1" 200 -
+127.0.0.1 - - [10/Oct/2026 23:00:22] "POST /api/analyze_image HTTP/1.1" 200 -
+127.0.0.1 - - [10/Oct/2026 23:00:51] "POST /api/analyze_image HTTP/1.1" 200 -
+127.0.0.1 - - [10/Oct/2026 23:01:11] "POST /api/analyze_image HTTP/1.1" 200 -
+127.0.0.1 - - [10/Oct/2026 23:01:43] "POST /api/analyze_image HTTP/1.1" 200 -
+127.0.0.1 - - [10/Oct/2026 23:02:13] "POST /api/analyze_image HTTP/1.1" 200 -
+127.0.0.1 - - [10/Oct/2026 23:02:40] "POST /api/analyze_image HTTP/1.1" 200 -
+127.0.0.1 - - [10/Oct/2026 23:02:49] "POST /api/analyze_image HTTP/1.1" 200 -
+127.0.0.1 - - [10/Oct/2026 23:03:04] "POST /api/analyze_image HTTP/1.1" 200 -
+127.0.0.1 - - [10/Oct/2026 23:03:35] "POST /api/analyze_image HTTP/1.1" 200 -
+127.0.0.1 - - [10/Oct/2026 23:03:45] "POST /api/analyze_image HTTP/1.1" 200 -
+127.0.0.1 - - [10/Oct/2026 23:03:55] "POST /api/analyze_image HTTP/1.1" 200 -
+127.0.0.1 - - [10/Oct/2026 23:04:10] "POST /api/analyze_image HTTP/1.1" 200 -
+127.0.0.1 - - [10/Oct/2026 23:04:56] "[35m[1mPOST /api/analyze_image HTTP/1.1[0m" 502 -
+127.0.0.1 - - [10/Oct/2026 23:05:28] "POST /api/analyze_image HTTP/1.1" 200 -
+127.0.0.1 - - [10/Oct/2026 23:05:58] "POST /api/analyze_image HTTP/1.1" 200 -
+127.0.0.1 - - [10/Oct/2026 23:06:10] "POST /api/analyze_image HTTP/1.1" 200 -
+127.0.0.1 - - [10/Oct/2026 23:06:17] "POST /api/analyze_image HTTP/1.1" 200 -
+127.0.0.1 - - [10/Oct/2026 23:06:25] "POST /api/analyze_image HTTP/1.1" 200 -
+127.0.0.1 - - [10/Oct/2026 23:06:49] "POST /api/analyze_image HTTP/1.1" 200 -
+127.0.0.1 - - [10/Oct/2026 23:06:57] "POST /api/analyze_image HTTP/1.1" 200 -
+127.0.0.1 - - [10/Oct/2026 23:07:11] "POST /api/analyze_image HTTP/1.1" 200 -
+127.0.0.1 - - [10/Oct/2026 23:07:26] "POST /api/analyze_image HTTP/1.1" 200 -
+127.0.0.1 - - [10/Oct/2026 23:07:35] "POST /api/analyze_image HTTP/1.1" 200 -
+127.0.0.1 - - [10/Oct/2026 23:07:48] "POST /api/analyze_image HTTP/1.1" 200 -
+127.0.0.1 - - [10/Oct/2026 23:08:23] "POST /api/analyze_image HTTP/1.1" 200 -
+127.0.0.1 - - [10/Oct/2026 23:08:41] "POST /api/analyze_image HTTP/1.1" 200 -
+127.0.0.1 - - [10/Oct/2026 23:08:51] "POST /api/analyze_image HTTP/1.1" 200 -
+127.0.0.1 - - [10/Oct/2026 23:09:26] "POST /api/analyze_image HTTP/1.1" 200 -
+127.0.0.1 - - [10/Oct/2026 23:10:02] "[35m[1mPOST /api/analyze_image HTTP/1.1[0m" 502 -
+127.0.0.1 - - [10/Oct/2026 23:10:31] "[35m[1mPOST /api/analyze_image HTTP/1.1[0m" 502 -
+127.0.0.1 - - [10/Oct/2026 23:10:57] "POST /api/analyze_image HTTP/1.1" 200 -
+127.0.0.1 - - [10/Oct/2026 23:11:06] "POST /api/analyze_image HTTP/1.1" 200 -
+127.0.0.1 - - [10/Oct/2026 23:11:15] "POST /api/analyze_image HTTP/1.1" 200 -
+127.0.0.1 - - [10/Oct/2026 23:11:26] "POST /api/analyze_image HTTP/1.1" 200 -
+127.0.0.1 - - [10/Oct/2026 23:11:36] "POST /api/analyze_image HTTP/1.1" 200 -
+127.0.0.1 - - [10/Oct/2026 23:11:47] "POST /api/analyze_image HTTP/1.1" 200 -
+127.0.0.1 - - [10/Oct/2026 23:12:51] "POST /api/analyze_image HTTP/1.1" 200 -
+127.0.0.1 - - [10/Oct/2026 23:13:16] "POST /api/analyze_image HTTP/1.1" 200 -
+127.0.0.1 - - [10/Oct/2026 23:13:24] "POST /api/analyze_image HTTP/1.1" 200 -
+127.0.0.1 - - [10/Oct/2026 23:13:54] "POST /api/analyze_image HTTP/1.1" 200 -
+127.0.0.1 - - [10/Oct/2026 23:14:02] "POST /api/analyze_image HTTP/1.1" 200 -
+127.0.0.1 - - [10/Oct/2026 23:14:12] "POST /api/analyze_image HTTP/1.1" 200 -
+127.0.0.1 - - [10/Oct/2026 23:14:45] "POST /api/analyze_image HTTP/1.1" 200 -
+127.0.0.1 - - [10/Oct/2026 23:15:05] "POST /api/analyze_image HTTP/1.1" 200 -
+127.0.0.1 - - [10/Oct/2026 23:15:18] "POST /api/analyze_image HTTP/1.1" 200 -
+127.0.0.1 - - [10/Oct/2026 23:15:42] "POST /api/analyze_image HTTP/1.1" 200 -
+127.0.0.1 - - [10/Oct/2026 23:15:51] "POST /api/analyze_image HTTP/1.1" 200 -
+127.0.0.1 - - [10/Oct/2026 23:17:15] "POST /api/analyze_image HTTP/1.1" 200 -
+127.0.0.1 - - [10/Oct/2026 23:17:28] "POST /api/analyze_image HTTP/1.1" 200 -
+127.0.0.1 - - [10/Oct/2026 23:17:41] "POST /api/analyze_image HTTP/1.1" 200 -
+127.0.0.1 - - [10/Oct/2026 23:18:50] "[35m[1mPOST /api/analyze_image HTTP/1.1[0m" 502 -
+127.0.0.1 - - [10/Oct/2026 23:19:40] "[35m[1mPOST /api/analyze_image HTTP/1.1[0m" 502 -
+127.0.0.1 - - [10/Oct/2026 23:20:04] "POST /api/analyze_image HTTP/1.1" 200 -
+127.0.0.1 - - [10/Oct/2026 23:20:31] "POST /api/analyze_image HTTP/1.1" 200 -
+127.0.0.1 - - [10/Oct/2026 23:20:51] "POST /api/analyze_image HTTP/1.1" 200 -
+127.0.0.1 - - [10/Oct/2026 23:21:09] "POST /api/analyze_image HTTP/1.1" 200 -
+127.0.0.1 - - [10/Oct/2026 23:21:19] "POST /api/analyze_image HTTP/1.1" 200 -
+127.0.0.1 - - [10/Oct/2026 23:21:52] "POST /api/analyze_image HTTP/1.1" 200 -
+127.0.0.1 - - [10/Oct/2026 23:22:00] "POST /api/analyze_image HTTP/1.1" 200 -
+127.0.0.1 - - [10/Oct/2026 23:22:09] "POST /api/analyze_image HTTP/1.1" 200 -
+127.0.0.1 - - [10/Oct/2026 23:22:24] "POST /api/analyze_image HTTP/1.1" 200 -
+127.0.0.1 - - [10/Oct/2026 23:22:33] "POST /api/analyze_image HTTP/1.1" 200 -
+127.0.0.1 - - [10/Oct/2026 23:22:41] "POST /api/analyze_image HTTP/1.1" 200 -
+127.0.0.1 - - [10/Oct/2026 23:22:54] "POST /api/analyze_image HTTP/1.1" 200 -
+127.0.0.1 - - [10/Oct/2026 23:23:02] "POST /api/analyze_image HTTP/1.1" 200 -
+127.0.0.1 - - [10/Oct/2026 23:23:10] "POST /api/analyze_image HTTP/1.1" 200 -
+127.0.0.1 - - [10/Oct/2026 23:23:18] "POST /api/analyze_image HTTP/1.1" 200 -
+127.0.0.1 - - [10/Oct/2026 23:23:39] "POST /api/analyze_image HTTP/1.1" 200 -
+127.0.0.1 - - [10/Oct/2026 23:24:20] "POST /api/analyze_image HTTP/1.1" 200 -
+127.0.0.1 - - [10/Oct/2026 23:24:57] "POST /api/analyze_image HTTP/1.1" 200 -
+127.0.0.1 - - [10/Oct/2026 23:25:08] "POST /api/analyze_image HTTP/1.1" 200 -
+127.0.0.1 - - [10/Oct/2026 23:25:15] "POST /api/analyze_image HTTP/1.1" 200 -
+127.0.0.1 - - [10/Oct/2026 23:25:27] "POST /api/analyze_image HTTP/1.1" 200 -
+127.0.0.1 - - [10/Oct/2026 23:25:34] "POST /api/analyze_image HTTP/1.1" 200 -
+127.0.0.1 - - [10/Oct/2026 23:25:48] "POST /api/analyze_image HTTP/1.1" 200 -
+127.0.0.1 - - [10/Oct/2026 23:26:00] "POST /api/analyze_image HTTP/1.1" 200 -
+127.0.0.1 - - [10/Oct/2026 23:26:24] "POST /api/analyze_image HTTP/1.1" 200 -
+127.0.0.1 - - [10/Oct/2026 23:26:45] "POST /api/analyze_image HTTP/1.1" 200 -
+127.0.0.1 - - [10/Oct/2026 23:26:58] "POST /api/analyze_image HTTP/1.1" 200 -
+127.0.0.1 - - [10/Oct/2026 23:27:08] "POST /api/analyze_image HTTP/1.1" 200 -
+127.0.0.1 - - [10/Oct/2026 23:27:28] "POST /api/analyze_image HTTP/1.1" 200 -
+127.0.0.1 - - [10/Oct/2026 23:28:08] "POST /api/analyze_image HTTP/1.1" 200 -
+127.0.0.1 - - [10/Oct/2026 23:28:16] "POST /api/analyze_image HTTP/1.1" 200 -
+127.0.0.1 - - [10/Oct/2026 23:28:26] "POST /api/analyze_image HTTP/1.1" 200 -
+127.0.0.1 - - [10/Oct/2026 23:28:37] "POST /api/analyze_image HTTP/1.1" 200 -
+127.0.0.1 - - [10/Oct/2026 23:28:48] "POST /api/analyze_image HTTP/1.1" 200 -
+127.0.0.1 - - [10/Oct/2026 23:28:55] "POST /api/analyze_image HTTP/1.1" 200 -
+127.0.0.1 - - [10/Oct/2026 23:29:02] "POST /api/analyze_image HTTP/1.1" 200 -
+127.0.0.1 - - [10/Oct/2026 23:29:36] "POST /api/analyze_image HTTP/1.1" 200 -
+127.0.0.1 - - [10/Oct/2026 23:30:22] "POST /api/analyze_image HTTP/1.1" 200 -
+127.0.0.1 - - [10/Oct/2026 23:30:56] "[35m[1mPOST /api/analyze_image HTTP/1.1[0m" 502 -
+127.0.0.1 - - [10/Oct/2026 23:31:15] "POST /api/analyze_image HTTP/1.1" 200 -
+127.0.0.1 - - [10/Oct/2026 23:31:24] "POST /api/analyze_image HTTP/1.1" 200 -
+127.0.0.1 - - [10/Oct/2026 23:31:37] "POST /api/analyze_image HTTP/1.1" 200 -
+127.0.0.1 - - [10/Oct/2026 23:32:08] "POST /api/analyze_image HTTP/1.1" 200 -
+127.0.0.1 - - [10/Oct/2026 23:32:17] "POST /api/analyze_image HTTP/1.1" 200 -
+127.0.0.1 - - [10/Oct/2026 23:32:26] "POST /api/analyze_image HTTP/1.1" 200 -
+127.0.0.1 - - [10/Oct/2026 23:32:34] "POST /api/analyze_image HTTP/1.1" 200 -
+127.0.0.1 - - [10/Oct/2026 23:32:54] "POST /api/analyze_image HTTP/1.1" 200 -
+127.0.0.1 - - [10/Oct/2026 23:33:02] "POST /api/analyze_image HTTP/1.1" 200 -
+127.0.0.1 - - [10/Oct/2026 23:33:10] "POST /api/analyze_image HTTP/1.1" 200 -
+127.0.0.1 - - [10/Oct/2026 23:33:25] "POST /api/analyze_image HTTP/1.1" 200 -
+127.0.0.1 - - [10/Oct/2026 23:33:40] "POST /api/analyze_image HTTP/1.1" 200 -
+127.0.0.1 - - [10/Oct/2026 23:33:57] "POST /api/analyze_image HTTP/1.1" 200 -
+127.0.0.1 - - [10/Oct/2026 23:34:17] "POST /api/analyze_image HTTP/1.1" 200 -
+127.0.0.1 - - [10/Oct/2026 23:34:47] "POST /api/analyze_image HTTP/1.1" 200 -
+127.0.0.1 - - [10/Oct/2026 23:35:27] "POST /api/analyze_image HTTP/1.1" 200 -
+127.0.0.1 - - [10/Oct/2026 23:35:40] "POST /api/analyze_image HTTP/1.1" 200 -
+127.0.0.1 - - [10/Oct/2026 23:36:08] "POST /api/analyze_image HTTP/1.1" 200 -
+127.0.0.1 - - [10/Oct/2026 23:36:18] "POST /api/analyze_image HTTP/1.1" 200 -
+127.0.0.1 - - [10/Oct/2026 23:36:39] "POST /api/analyze_image HTTP/1.1" 200 -
+127.0.0.1 - - [10/Oct/2026 23:37:00] "POST /api/analyze_image HTTP/1.1" 200 -
+127.0.0.1 - - [10/Oct/2026 23:37:14] "POST /api/analyze_image HTTP/1.1" 200 -
+127.0.0.1 - - [10/Oct/2026 23:37:25] "POST /api/analyze_image HTTP/1.1" 200 -
+127.0.0.1 - - [10/Oct/2026 23:37:47] "POST /api/analyze_image HTTP/1.1" 200 -
+127.0.0.1 - - [10/Oct/2026 23:37:56] "POST /api/analyze_image HTTP/1.1" 200 -
+127.0.0.1 - - [10/Oct/2026 23:38:15] "POST /api/analyze_image HTTP/1.1" 200 -
+127.0.0.1 - - [10/Oct/2026 23:38:44] "POST /api/analyze_image HTTP/1.1" 200 -
+127.0.0.1 - - [10/Oct/2026 23:39:07] "POST /api/analyze_image HTTP/1.1" 200 -
+127.0.0.1 - - [10/Oct/2026 23:39:32] "POST /api/analyze_image HTTP/1.1" 200 -
+127.0.0.1 - - [10/Oct/2026 23:39:54] "POST /api/analyze_image HTTP/1.1" 200 -
+127.0.0.1 - - [10/Oct/2026 23:40:20] "[35m[1mPOST /api/analyze_image HTTP/1.1[0m" 502 -
+127.0.0.1 - - [10/Oct/2026 23:40:44] "POST /api/analyze_image HTTP/1.1" 200 -
+127.0.0.1 - - [10/Oct/2026 23:41:05] "POST /api/analyze_image HTTP/1.1" 200 -
+127.0.0.1 - - [10/Oct/2026 23:41:12] "POST /api/analyze_image HTTP/1.1" 200 -
+127.0.0.1 - - [10/Oct/2026 23:41:59] "POST /api/analyze_image HTTP/1.1" 200 -
+127.0.0.1 - - [10/Oct/2026 23:43:32] "[35m[1mPOST /api/analyze_image HTTP/1.1[0m" 502 -
+127.0.0.1 - - [10/Oct/2026 23:44:44] "POST /api/analyze_image HTTP/1.1" 200 -
+127.0.0.1 - - [10/Oct/2026 23:45:05] "POST /api/analyze_image HTTP/1.1" 200 -
+127.0.0.1 - - [10/Oct/2026 23:45:17] "POST /api/analyze_image HTTP/1.1" 200 -
+127.0.0.1 - - [10/Oct/2026 23:45:24] "POST /api/analyze_image HTTP/1.1" 200 -
+127.0.0.1 - - [10/Oct/2026 23:45:32] "POST /api/analyze_image HTTP/1.1" 200 -
+127.0.0.1 - - [10/Oct/2026 23:45:45] "POST /api/analyze_image HTTP/1.1" 200 -
+127.0.0.1 - - [10/Oct/2026 23:45:53] "POST /api/analyze_image HTTP/1.1" 200 -
+127.0.0.1 - - [10/Oct/2026 23:46:03] "POST /api/analyze_image HTTP/1.1" 200 -
+127.0.0.1 - - [10/Oct/2026 23:46:29] "POST /api/analyze_image HTTP/1.1" 200 -
+127.0.0.1 - - [10/Oct/2026 23:46:54] "POST /api/analyze_image HTTP/1.1" 200 -
+127.0.0.1 - - [10/Oct/2026 23:47:07] "POST /api/analyze_image HTTP/1.1" 200 -
+127.0.0.1 - - [10/Oct/2026 23:47:15] "POST /api/analyze_image HTTP/1.1" 200 -
+127.0.0.1 - - [10/Oct/2026 23:47:38] "POST /api/analyze_image HTTP/1.1" 200 -
+127.0.0.1 - - [10/Oct/2026 23:48:04] "POST /api/analyze_image HTTP/1.1" 200 -
+127.0.0.1 - - [10/Oct/2026 23:48:14] "POST /api/analyze_image HTTP/1.1" 200 -
+127.0.0.1 - - [10/Oct/2026 23:48:22] "POST /api/analyze_image HTTP/1.1" 200 -
+127.0.0.1 - - [10/Oct/2026 23:48:35] "POST /api/analyze_image HTTP/1.1" 200 -
+127.0.0.1 - - [10/Oct/2026 23:48:52] "POST /api/analyze_image HTTP/1.1" 200 -
+127.0.0.1 - - [10/Oct/2026 23:49:09] "POST /api/analyze_image HTTP/1.1" 200 -
+127.0.0.1 - - [10/Oct/2026 23:49:35] "[35m[1mPOST /api/analyze_image HTTP/1.1[0m" 502 -
+127.0.0.1 - - [10/Oct/2026 23:50:07] "POST /api/analyze_image HTTP/1.1" 200 -
+127.0.0.1 - - [10/Oct/2026 23:50:19] "POST /api/analyze_image HTTP/1.1" 200 -
+127.0.0.1 - - [10/Oct/2026 23:50:44] "POST /api/analyze_image HTTP/1.1" 200 -
+127.0.0.1 - - [10/Oct/2026 23:51:26] "POST /api/analyze_image HTTP/1.1" 200 -
+127.0.0.1 - - [10/Oct/2026 23:51:51] "POST /api/analyze_image HTTP/1.1" 200 -
+127.0.0.1 - - [10/Oct/2026 23:52:23] "POST /api/analyze_image HTTP/1.1" 200 -
+127.0.0.1 - - [10/Oct/2026 23:53:11] "POST /api/analyze_image HTTP/1.1" 200 -
+127.0.0.1 - - [10/Oct/2026 23:56:46] "[35m[1mPOST /api/analyze_image HTTP/1.1[0m" 502 -
+127.0.0.1 - - [10/Oct/2026 23:56:55] "POST /api/analyze_image HTTP/1.1" 200 -
+127.0.0.1 - - [10/Oct/2026 23:57:09] "POST /api/analyze_image HTTP/1.1" 200 -
+127.0.0.1 - - [10/Oct/2026 23:57:26] "POST /api/analyze_image HTTP/1.1" 200 -
+127.0.0.1 - - [10/Oct/2026 23:57:55] "POST /api/analyze_image HTTP/1.1" 200 -
+127.0.0.1 - - [10/Oct/2026 23:58:03] "POST /api/analyze_image HTTP/1.1" 200 -
+127.0.0.1 - - [10/Oct/2026 23:58:13] "POST /api/analyze_image HTTP/1.1" 200 -
+127.0.0.1 - - [10/Oct/2026 23:58:44] "POST /api/analyze_image HTTP/1.1" 200 -
+127.0.0.1 - - [10/Oct/2026 23:58:53] "POST /api/analyze_image HTTP/1.1" 200 -
+127.0.0.1 - - [10/Oct/2026 23:59:23] "POST /api/analyze_image HTTP/1.1" 200 -
+127.0.0.1 - - [10/Oct/2026 23:59:46] "POST /api/analyze_image HTTP/1.1" 200 -
+127.0.0.1 - - [11/Oct/2026 00:00:12] "[35m[1mPOST /api/analyze_image HTTP/1.1[0m" 502 -
+127.0.0.1 - - [11/Oct/2026 00:00:40] "POST /api/analyze_image HTTP/1.1" 200 -
+127.0.0.1 - - [11/Oct/2026 00:00:48] "POST /api/analyze_image HTTP/1.1" 200 -
+127.0.0.1 - - [11/Oct/2026 00:01:18] "POST /api/analyze_image HTTP/1.1" 200 -
+127.0.0.1 - - [11/Oct/2026 00:01:29] "POST /api/analyze_image HTTP/1.1" 200 -
+127.0.0.1 - - [11/Oct/2026 00:01:41] "POST /api/analyze_image HTTP/1.1" 200 -
+127.0.0.1 - - [11/Oct/2026 00:01:48] "POST /api/analyze_image HTTP/1.1" 200 -
+127.0.0.1 - - [11/Oct/2026 00:02:16] "POST /api/analyze_image HTTP/1.1" 200 -
+127.0.0.1 - - [11/Oct/2026 00:02:35] "POST /api/analyze_image HTTP/1.1" 200 -
+127.0.0.1 - - [11/Oct/2026 00:02:45] "POST /api/analyze_image HTTP/1.1" 200 -
+127.0.0.1 - - [11/Oct/2026 00:03:09] "POST /api/analyze_image HTTP/1.1" 200 -
+127.0.0.1 - - [11/Oct/2026 00:03:17] "POST /api/analyze_image HTTP/1.1" 200 -
+127.0.0.1 - - [11/Oct/2026 00:03:26] "POST /api/analyze_image HTTP/1.1" 200 -
+127.0.0.1 - - [11/Oct/2026 00:03:50] "POST /api/analyze_image HTTP/1.1" 200 -
+127.0.0.1 - - [11/Oct/2026 00:03:59] "POST /api/analyze_image HTTP/1.1" 200 -
+127.0.0.1 - - [11/Oct/2026 00:04:08] "POST /api/analyze_image HTTP/1.1" 200 -
+127.0.0.1 - - [11/Oct/2026 00:04:27] "POST /api/analyze_image HTTP/1.1" 200 -
+127.0.0.1 - - [11/Oct/2026 00:04:53] "POST /api/analyze_image HTTP/1.1" 200 -
+127.0.0.1 - - [11/Oct/2026 00:05:02] "POST /api/analyze_image HTTP/1.1" 200 -
+127.0.0.1 - - [11/Oct/2026 00:05:38] "POST /api/analyze_image HTTP/1.1" 200 -
+127.0.0.1 - - [11/Oct/2026 00:06:04] "[35m[1mPOST /api/analyze_image HTTP/1.1[0m" 502 -
+127.0.0.1 - - [11/Oct/2026 00:06:12] "POST /api/analyze_image HTTP/1.1" 200 -
+127.0.0.1 - - [11/Oct/2026 00:06:42] "[35m[1mPOST /api/analyze_image HTTP/1.1[0m" 502 -
+127.0.0.1 - - [11/Oct/2026 00:07:00] "POST /api/analyze_image HTTP/1.1" 200 -
+127.0.0.1 - - [11/Oct/2026 00:07:26] "POST /api/analyze_image HTTP/1.1" 200 -
+127.0.0.1 - - [11/Oct/2026 00:07:35] "POST /api/analyze_image HTTP/1.1" 200 -
+127.0.0.1 - - [11/Oct/2026 00:07:59] "POST /api/analyze_image HTTP/1.1" 200 -
+127.0.0.1 - - [11/Oct/2026 00:08:08] "POST /api/analyze_image HTTP/1.1" 200 -
+127.0.0.1 - - [11/Oct/2026 00:08:16] "POST /api/analyze_image HTTP/1.1" 200 -
+127.0.0.1 - - [11/Oct/2026 00:08:32] "POST /api/analyze_image HTTP/1.1" 200 -
+127.0.0.1 - - [11/Oct/2026 00:08:40] "POST /api/analyze_image HTTP/1.1" 200 -
+127.0.0.1 - - [11/Oct/2026 00:08:47] "POST /api/analyze_image HTTP/1.1" 200 -
+127.0.0.1 - - [11/Oct/2026 00:09:13] "POST /api/analyze_image HTTP/1.1" 200 -
+127.0.0.1 - - [11/Oct/2026 00:09:44] "POST /api/analyze_image HTTP/1.1" 200 -
+127.0.0.1 - - [11/Oct/2026 00:10:17] "POST /api/analyze_image HTTP/1.1" 200 -
+127.0.0.1 - - [11/Oct/2026 00:10:27] "POST /api/analyze_image HTTP/1.1" 200 -
+127.0.0.1 - - [11/Oct/2026 00:10:54] "POST /api/analyze_image HTTP/1.1" 200 -
+127.0.0.1 - - [11/Oct/2026 00:11:14] "POST /api/analyze_image HTTP/1.1" 200 -
+127.0.0.1 - - [11/Oct/2026 00:11:45] "POST /api/analyze_image HTTP/1.1" 200 -
+127.0.0.1 - - [11/Oct/2026 00:11:53] "POST /api/analyze_image HTTP/1.1" 200 -
+127.0.0.1 - - [11/Oct/2026 00:12:19] "POST /api/analyze_image HTTP/1.1" 200 -
+127.0.0.1 - - [11/Oct/2026 00:12:27] "POST /api/analyze_image HTTP/1.1" 200 -
+127.0.0.1 - - [11/Oct/2026 00:12:46] "POST /api/analyze_image HTTP/1.1" 200 -
+127.0.0.1 - - [11/Oct/2026 00:13:15] "POST /api/analyze_image HTTP/1.1" 200 -
+127.0.0.1 - - [11/Oct/2026 00:13:44] "POST /api/analyze_image HTTP/1.1" 200 -
+127.0.0.1 - - [11/Oct/2026 00:13:51] "POST /api/analyze_image HTTP/1.1" 200 -
+127.0.0.1 - - [11/Oct/2026 00:14:00] "POST /api/analyze_image HTTP/1.1" 200 -
+127.0.0.1 - - [11/Oct/2026 00:14:08] "POST /api/analyze_image HTTP/1.1" 200 -
+127.0.0.1 - - [11/Oct/2026 00:14:40] "POST /api/analyze_image HTTP/1.1" 200 -
+127.0.0.1 - - [11/Oct/2026 00:15:06] "POST /api/analyze_image HTTP/1.1" 200 -
+127.0.0.1 - - [11/Oct/2026 00:15:26] "POST /api/analyze_image HTTP/1.1" 200 -
+127.0.0.1 - - [11/Oct/2026 00:15:35] "POST /api/analyze_image HTTP/1.1" 200 -
+127.0.0.1 - - [11/Oct/2026 00:15:53] "POST /api/analyze_image HTTP/1.1" 200 -
+127.0.0.1 - - [11/Oct/2026 00:16:01] "POST /api/analyze_image HTTP/1.1" 200 -
+127.0.0.1 - - [11/Oct/2026 00:16:10] "POST /api/analyze_image HTTP/1.1" 200 -
+127.0.0.1 - - [11/Oct/2026 00:16:55] "POST /api/analyze_image HTTP/1.1" 200 -
+127.0.0.1 - - [11/Oct/2026 00:17:29] "POST /api/analyze_image HTTP/1.1" 200 -
+127.0.0.1 - - [11/Oct/2026 00:17:59] "POST /api/analyze_image HTTP/1.1" 200 -
+127.0.0.1 - - [11/Oct/2026 00:18:09] "POST /api/analyze_image HTTP/1.1" 200 -
+127.0.0.1 - - [11/Oct/2026 00:18:20] "POST /api/analyze_image HTTP/1.1" 200 -
+127.0.0.1 - - [11/Oct/2026 00:18:33] "POST /api/analyze_image HTTP/1.1" 200 -
+127.0.0.1 - - [11/Oct/2026 00:19:04] "POST /api/analyze_image HTTP/1.1" 200 -
+127.0.0.1 - - [11/Oct/2026 00:19:15] "POST /api/analyze_image HTTP/1.1" 200 -
+127.0.0.1 - - [11/Oct/2026 00:19:37] "POST /api/analyze_image HTTP/1.1" 200 -
+127.0.0.1 - - [11/Oct/2026 00:19:49] "POST /api/analyze_image HTTP/1.1" 200 -
+127.0.0.1 - - [11/Oct/2026 00:20:13] "POST /api/analyze_image HTTP/1.1" 200 -
+127.0.0.1 - - [11/Oct/2026 00:20:42] "POST /api/analyze_image HTTP/1.1" 200 -
+127.0.0.1 - - [11/Oct/2026 00:21:01] "POST /api/analyze_image HTTP/1.1" 200 -
+127.0.0.1 - - [11/Oct/2026 00:21:10] "POST /api/analyze_image HTTP/1.1" 200 -
+127.0.0.1 - - [11/Oct/2026 00:21:29] "POST /api/analyze_image HTTP/1.1" 200 -
+127.0.0.1 - - [11/Oct/2026 00:22:30] "POST /api/analyze_image HTTP/1.1" 200 -
+127.0.0.1 - - [11/Oct/2026 00:22:40] "POST /api/analyze_image HTTP/1.1" 200 -
+127.0.0.1 - - [11/Oct/2026 00:23:04] "POST /api/analyze_image HTTP/1.1" 200 -
+127.0.0.1 - - [11/Oct/2026 00:23:17] "POST /api/analyze_image HTTP/1.1" 200 -
+127.0.0.1 - - [11/Oct/2026 00:23:44] "POST /api/analyze_image HTTP/1.1" 200 -
+127.0.0.1 - - [11/Oct/2026 00:23:54] "POST /api/analyze_image HTTP/1.1" 200 -
+127.0.0.1 - - [11/Oct/2026 00:24:14] "POST /api/analyze_image HTTP/1.1" 200 -
+127.0.0.1 - - [11/Oct/2026 00:24:23] "POST /api/analyze_image HTTP/1.1" 200 -
+127.0.0.1 - - [11/Oct/2026 00:25:08] "[35m[1mPOST /api/analyze_image HTTP/1.1[0m" 502 -
+127.0.0.1 - - [11/Oct/2026 00:25:36] "POST /api/analyze_image HTTP/1.1" 200 -
+127.0.0.1 - - [11/Oct/2026 00:25:59] "POST /api/analyze_image HTTP/1.1" 200 -
+127.0.0.1 - - [11/Oct/2026 00:26:25] "POST /api/analyze_image HTTP/1.1" 200 -
+127.0.0.1 - - [11/Oct/2026 00:26:46] "POST /api/analyze_image HTTP/1.1" 200 -
+127.0.0.1 - - [11/Oct/2026 00:27:32] "POST /api/analyze_image HTTP/1.1" 200 -
+127.0.0.1 - - [11/Oct/2026 00:27:55] "POST /api/analyze_image HTTP/1.1" 200 -
+127.0.0.1 - - [11/Oct/2026 00:28:21] "POST /api/analyze_image HTTP/1.1" 200 -
+127.0.0.1 - - [11/Oct/2026 00:28:33] "POST /api/analyze_image HTTP/1.1" 200 -
+127.0.0.1 - - [11/Oct/2026 00:28:40] "POST /api/analyze_image HTTP/1.1" 200 -
+127.0.0.1 - - [11/Oct/2026 00:28:50] "POST /api/analyze_image HTTP/1.1" 200 -
+127.0.0.1 - - [11/Oct/2026 00:29:32] "POST /api/analyze_image HTTP/1.1" 200 -
+127.0.0.1 - - [11/Oct/2026 00:30:04] "POST /api/analyze_image HTTP/1.1" 200 -
+127.0.0.1 - - [11/Oct/2026 00:30:13] "POST /api/analyze_image HTTP/1.1" 200 -
+127.0.0.1 - - [11/Oct/2026 00:30:24] "POST /api/analyze_image HTTP/1.1" 200 -
+127.0.0.1 - - [11/Oct/2026 00:30:51] "[35m[1mPOST /api/analyze_image HTTP/1.1[0m" 502 -
+127.0.0.1 - - [11/Oct/2026 00:31:19] "POST /api/analyze_image HTTP/1.1" 200 -
+127.0.0.1 - - [11/Oct/2026 00:31:26] "POST /api/analyze_image HTTP/1.1" 200 -
+127.0.0.1 - - [11/Oct/2026 00:31:35] "POST /api/analyze_image HTTP/1.1" 200 -
+127.0.0.1 - - [11/Oct/2026 00:31:48] "POST /api/analyze_image HTTP/1.1" 200 -
+127.0.0.1 - - [11/Oct/2026 00:31:57] "POST /api/analyze_image HTTP/1.1" 200 -
+127.0.0.1 - - [11/Oct/2026 00:32:30] "POST /api/analyze_image HTTP/1.1" 200 -
+127.0.0.1 - - [11/Oct/2026 00:32:42] "POST /api/analyze_image HTTP/1.1" 200 -
+127.0.0.1 - - [11/Oct/2026 00:33:04] "POST /api/analyze_image HTTP/1.1" 200 -
+127.0.0.1 - - [11/Oct/2026 00:33:12] "POST /api/analyze_image HTTP/1.1" 200 -
+127.0.0.1 - - [11/Oct/2026 00:33:49] "POST /api/analyze_image HTTP/1.1" 200 -
+127.0.0.1 - - [11/Oct/2026 00:33:59] "POST /api/analyze_image HTTP/1.1" 200 -
+127.0.0.1 - - [11/Oct/2026 00:34:40] "POST /api/analyze_image HTTP/1.1" 200 -
+127.0.0.1 - - [11/Oct/2026 00:34:59] "POST /api/analyze_image HTTP/1.1" 200 -
+127.0.0.1 - - [11/Oct/2026 00:35:12] "POST /api/analyze_image HTTP/1.1" 200 -
+127.0.0.1 - - [11/Oct/2026 00:36:56] "POST /api/analyze_image HTTP/1.1" 200 -
+127.0.0.1 - - [11/Oct/2026 00:37:14] "POST /api/analyze_image HTTP/1.1" 200 -
+127.0.0.1 - - [11/Oct/2026 00:37:26] "POST /api/analyze_image HTTP/1.1" 200 -
+127.0.0.1 - - [11/Oct/2026 00:37:37] "POST /api/analyze_image HTTP/1.1" 200 -
+127.0.0.1 - - [11/Oct/2026 00:38:27] "POST /api/analyze_image HTTP/1.1" 200 -
+127.0.0.1 - - [11/Oct/2026 00:38:36] "POST /api/analyze_image HTTP/1.1" 200 -
+127.0.0.1 - - [11/Oct/2026 00:39:03] "POST /api/analyze_image HTTP/1.1" 200 -
+127.0.0.1 - - [11/Oct/2026 00:39:17] "POST /api/analyze_image HTTP/1.1" 200 -
+127.0.0.1 - - [11/Oct/2026 00:39:27] "POST /api/analyze_image HTTP/1.1" 200 -
+127.0.0.1 - - [11/Oct/2026 00:39:38] "POST /api/analyze_image HTTP/1.1" 200 -
+127.0.0.1 - - [11/Oct/2026 00:39:49] "POST /api/analyze_image HTTP/1.1" 200 -
+127.0.0.1 - - [11/Oct/2026 00:40:22] "POST /api/analyze_image HTTP/1.1" 200 -
+127.0.0.1 - - [11/Oct/2026 00:40:37] "POST /api/analyze_image HTTP/1.1" 200 -
+127.0.0.1 - - [11/Oct/2026 00:41:12] "POST /api/analyze_image HTTP/1.1" 200 -
+127.0.0.1 - - [11/Oct/2026 00:41:43] "[35m[1mPOST /api/analyze_image HTTP/1.1[0m" 502 -
+127.0.0.1 - - [11/Oct/2026 00:42:10] "POST /api/analyze_image HTTP/1.1" 200 -
+127.0.0.1 - - [11/Oct/2026 00:42:40] "POST /api/analyze_image HTTP/1.1" 200 -
+127.0.0.1 - - [11/Oct/2026 00:42:52] "POST /api/analyze_image HTTP/1.1" 200 -
+127.0.0.1 - - [11/Oct/2026 00:43:12] "POST /api/analyze_image HTTP/1.1" 200 -
+127.0.0.1 - - [11/Oct/2026 00:43:30] "POST /api/analyze_image HTTP/1.1" 200 -
+127.0.0.1 - - [11/Oct/2026 00:44:14] "POST /api/analyze_image HTTP/1.1" 200 -
+127.0.0.1 - - [11/Oct/2026 00:44:24] "POST /api/analyze_image HTTP/1.1" 200 -
+127.0.0.1 - - [11/Oct/2026 00:44:54] "[35m[1mPOST /api/analyze_image HTTP/1.1[0m" 502 -
+127.0.0.1 - - [11/Oct/2026 00:45:26] "[35m[1mPOST /api/analyze_image HTTP/1.1[0m" 502 -
+127.0.0.1 - - [11/Oct/2026 00:45:54] "POST /api/analyze_image HTTP/1.1" 200 -
+127.0.0.1 - - [11/Oct/2026 00:46:04] "POST /api/analyze_image HTTP/1.1" 200 -
+127.0.0.1 - - [11/Oct/2026 00:46:22] "POST /api/analyze_image HTTP/1.1" 200 -
+127.0.0.1 - - [11/Oct/2026 00:46:46] "POST /api/analyze_image HTTP/1.1" 200 -
+127.0.0.1 - - [11/Oct/2026 00:46:55] "POST /api/analyze_image HTTP/1.1" 200 -
+127.0.0.1 - - [11/Oct/2026 00:47:20] "POST /api/analyze_image HTTP/1.1" 200 -
+127.0.0.1 - - [11/Oct/2026 00:47:35] "POST /api/analyze_image HTTP/1.1" 200 -
+127.0.0.1 - - [11/Oct/2026 00:48:01] "POST /api/analyze_image HTTP/1.1" 200 -
+127.0.0.1 - - [11/Oct/2026 00:48:16] "POST /api/analyze_image HTTP/1.1" 200 -
+127.0.0.1 - - [11/Oct/2026 00:48:25] "POST /api/analyze_image HTTP/1.1" 200 -
+127.0.0.1 - - [11/Oct/2026 00:48:59] "POST /api/analyze_image HTTP/1.1" 200 -
+127.0.0.1 - - [11/Oct/2026 00:49:35] "POST /api/analyze_image HTTP/1.1" 200 -
+127.0.0.1 - - [11/Oct/2026 00:50:05] "[35m[1mPOST /api/analyze_image HTTP/1.1[0m" 502 -
+127.0.0.1 - - [11/Oct/2026 00:50:37] "[35m[1mPOST /api/analyze_image HTTP/1.1[0m" 502 -
+127.0.0.1 - - [11/Oct/2026 00:50:59] "POST /api/analyze_image HTTP/1.1" 200 -
+127.0.0.1 - - [11/Oct/2026 00:51:12] "POST /api/analyze_image HTTP/1.1" 200 -
+127.0.0.1 - - [11/Oct/2026 00:51:21] "POST /api/analyze_image HTTP/1.1" 200 -
+127.0.0.1 - - [11/Oct/2026 00:51:31] "POST /api/analyze_image HTTP/1.1" 200 -
+127.0.0.1 - - [11/Oct/2026 00:51:40] "POST /api/analyze_image HTTP/1.1" 200 -
+127.0.0.1 - - [11/Oct/2026 00:51:50] "POST /api/analyze_image HTTP/1.1" 200 -
+127.0.0.1 - - [11/Oct/2026 00:52:00] "POST /api/analyze_image HTTP/1.1" 200 -
+127.0.0.1 - - [11/Oct/2026 00:52:24] "POST /api/analyze_image HTTP/1.1" 200 -
+127.0.0.1 - - [11/Oct/2026 00:52:31] "POST /api/analyze_image HTTP/1.1" 200 -
+127.0.0.1 - - [11/Oct/2026 00:52:42] "POST /api/analyze_image HTTP/1.1" 200 -
+127.0.0.1 - - [11/Oct/2026 00:52:52] "POST /api/analyze_image HTTP/1.1" 200 -
+127.0.0.1 - - [11/Oct/2026 00:53:18] "POST /api/analyze_image HTTP/1.1" 200 -
+127.0.0.1 - - [11/Oct/2026 00:53:31] "POST /api/analyze_image HTTP/1.1" 200 -
+127.0.0.1 - - [11/Oct/2026 00:53:52] "POST /api/analyze_image HTTP/1.1" 200 -
+127.0.0.1 - - [11/Oct/2026 00:54:02] "POST /api/analyze_image HTTP/1.1" 200 -
+127.0.0.1 - - [11/Oct/2026 00:54:13] "POST /api/analyze_image HTTP/1.1" 200 -
+127.0.0.1 - - [11/Oct/2026 00:54:22] "POST /api/analyze_image HTTP/1.1" 200 -
+127.0.0.1 - - [11/Oct/2026 00:54:30] "POST /api/analyze_image HTTP/1.1" 200 -
+127.0.0.1 - - [11/Oct/2026 00:54:52] "POST /api/analyze_image HTTP/1.1" 200 -
+127.0.0.1 - - [11/Oct/2026 00:55:26] "POST /api/analyze_image HTTP/1.1" 200 -
+127.0.0.1 - - [11/Oct/2026 00:55:41] "POST /api/analyze_image HTTP/1.1" 200 -
+127.0.0.1 - - [11/Oct/2026 00:55:49] "POST /api/analyze_image HTTP/1.1" 200 -
+127.0.0.1 - - [11/Oct/2026 00:55:58] "POST /api/analyze_image HTTP/1.1" 200 -
+127.0.0.1 - - [11/Oct/2026 00:56:10] "POST /api/analyze_image HTTP/1.1" 200 -
+127.0.0.1 - - [11/Oct/2026 00:56:26] "POST /api/analyze_image HTTP/1.1" 200 -
+127.0.0.1 - - [11/Oct/2026 00:56:38] "POST /api/analyze_image HTTP/1.1" 200 -
+127.0.0.1 - - [11/Oct/2026 00:56:46] "POST /api/analyze_image HTTP/1.1" 200 -
+127.0.0.1 - - [11/Oct/2026 00:57:15] "POST /api/analyze_image HTTP/1.1" 200 -
+127.0.0.1 - - [11/Oct/2026 00:57:24] "POST /api/analyze_image HTTP/1.1" 200 -
+127.0.0.1 - - [11/Oct/2026 00:58:00] "POST /api/analyze_image HTTP/1.1" 200 -
+127.0.0.1 - - [11/Oct/2026 00:58:09] "POST /api/analyze_image HTTP/1.1" 200 -
+127.0.0.1 - - [11/Oct/2026 00:58:18] "POST /api/analyze_image HTTP/1.1" 200 -
+127.0.0.1 - - [11/Oct/2026 00:58:27] "POST /api/analyze_image HTTP/1.1" 200 -
+127.0.0.1 - - [11/Oct/2026 00:58:47] "POST /api/analyze_image HTTP/1.1" 200 -
+127.0.0.1 - - [11/Oct/2026 00:59:00] "POST /api/analyze_image HTTP/1.1" 200 -
+127.0.0.1 - - [11/Oct/2026 00:59:12] "POST /api/analyze_image HTTP/1.1" 200 -
+127.0.0.1 - - [11/Oct/2026 00:59:34] "POST /api/analyze_image HTTP/1.1" 200 -
+127.0.0.1 - - [11/Oct/2026 00:59:48] "POST /api/analyze_image HTTP/1.1" 200 -
+127.0.0.1 - - [11/Oct/2026 01:00:14] "POST /api/analyze_image HTTP/1.1" 200 -
+127.0.0.1 - - [11/Oct/2026 01:00:23] "POST /api/analyze_image HTTP/1.1" 200 -
+127.0.0.1 - - [11/Oct/2026 01:00:33] "POST /api/analyze_image HTTP/1.1" 200 -
+127.0.0.1 - - [11/Oct/2026 01:00:56] "POST /api/analyze_image HTTP/1.1" 200 -
+127.0.0.1 - - [11/Oct/2026 01:01:40] "POST /api/analyze_image HTTP/1.1" 200 -
+127.0.0.1 - - [11/Oct/2026 01:01:49] "POST /api/analyze_image HTTP/1.1" 200 -
+127.0.0.1 - - [11/Oct/2026 01:03:53] "[35m[1mPOST /api/analyze_image HTTP/1.1[0m" 500 -
+127.0.0.1 - - [11/Oct/2026 01:04:44] "POST /api/analyze_image HTTP/1.1" 200 -
+127.0.0.1 - - [11/Oct/2026 01:04:56] "POST /api/analyze_image HTTP/1.1" 200 -
+127.0.0.1 - - [11/Oct/2026 01:05:16] "POST /api/analyze_image HTTP/1.1" 200 -
+127.0.0.1 - - [11/Oct/2026 01:05:27] "POST /api/analyze_image HTTP/1.1" 200 -
+127.0.0.1 - - [11/Oct/2026 01:05:45] "POST /api/analyze_image HTTP/1.1" 200 -
+127.0.0.1 - - [11/Oct/2026 01:05:53] "POST /api/analyze_image HTTP/1.1" 200 -
+127.0.0.1 - - [11/Oct/2026 01:06:02] "POST /api/analyze_image HTTP/1.1" 200 -
+127.0.0.1 - - [11/Oct/2026 01:06:10] "POST /api/analyze_image HTTP/1.1" 200 -
+127.0.0.1 - - [11/Oct/2026 01:06:18] "POST /api/analyze_image HTTP/1.1" 200 -
+127.0.0.1 - - [11/Oct/2026 01:06:31] "POST /api/analyze_image HTTP/1.1" 200 -
+127.0.0.1 - - [11/Oct/2026 01:06:39] "POST /api/analyze_image HTTP/1.1" 200 -
+[h264 @ 0xa47979c00] mmco: unref short failure
+[h264 @ 0xa47979c00] mmco: unref short failure
+[h264 @ 0xa47979c00] mmco: unref short failure
+127.0.0.1 - - [11/Oct/2026 12:39:24] "POST /api/export_frames HTTP/1.1" 200 -
+127.0.0.1 - - [21/Oct/2026 11:36:50] "POST /api/analyze HTTP/1.1" 200 -
+[h264 @ 0xa47979c00] mmco: unref short failure
+[h264 @ 0xa47979c00] mmco: unref short failure
+[h264 @ 0xa47979c00] mmco: unref short failure
+[h264 @ 0xa47979c00] mmco: unref short failure
+[h264 @ 0xa49b09880] mmco: unref short failure
+[h264 @ 0xa49b09880] mmco: unref short failure
+[h264 @ 0xa49b09880] mmco: unref short failure
+[h264 @ 0xa49b09880] mmco: unref short failure
+[h264 @ 0xa47979c00] mmco: unref short failure
+[h264 @ 0xa47979c00] mmco: unref short failure
+[h264 @ 0xa47979c00] mmco: unref short failure
+[h264 @ 0xa47979c00] mmco: unref short failure
+[h264 @ 0xa49b09880] mmco: unref short failure
+[h264 @ 0xa49b09880] mmco: unref short failure
+[h264 @ 0xa49b09880] mmco: unref short failure
+[h264 @ 0xa49b09880] mmco: unref short failure
+127.0.0.1 - - [21/Oct/2026 11:37:45] "POST /api/export_frames HTTP/1.1" 200 -
+127.0.0.1 - - [21/Oct/2026 11:37:47] "POST /api/export_frames HTTP/1.1" 200 -
+[h264 @ 0xa49b09c00] mmco: unref short failure
+[h264 @ 0xa49b09c00] mmco: unref short failure
+[h264 @ 0xa49b09c00] mmco: unref short failure
+[h264 @ 0xa49b09c00] mmco: unref short failure
+[h264 @ 0xa49b09c00] mmco: unref short failure
+[h264 @ 0xa49b09c00] mmco: unref short failure
+[h264 @ 0xa49b09c00] mmco: unref short failure
+[h264 @ 0xa49b09c00] mmco: unref short failure
+127.0.0.1 - - [21/Oct/2026 11:38:06] "POST /api/export_frames HTTP/1.1" 200 -
+[h264 @ 0xa49b09c00] mmco: unref short failure
+[h264 @ 0xa49b09c00] mmco: unref short failure
+[h264 @ 0xa49b09c00] mmco: unref short failure
+[h264 @ 0xa49b09c00] mmco: unref short failure
+[h264 @ 0xa49b09c00] mmco: unref short failure
+[h264 @ 0xa49b09c00] mmco: unref short failure
+[h264 @ 0xa49b09c00] mmco: unref short failure
+[h264 @ 0xa49b09c00] mmco: unref short failure
+127.0.0.1 - - [21/Oct/2026 11:38:45] "POST /api/export_frames HTTP/1.1" 200 -
+127.0.0.1 - - [21/Oct/2026 11:38:57] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [21/Oct/2026 11:38:57] "GET /api/styles HTTP/1.1" 200 -
+127.0.0.1 - - [21/Oct/2026 11:38:57] "GET /api/health HTTP/1.1" 200 -
+127.0.0.1 - - [21/Oct/2026 11:39:50] "POST /api/analyze HTTP/1.1" 200 -

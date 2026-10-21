@@ -1,0 +1,547 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="icon" href="data:," />
+<title>Video Dynamics — motion graph</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: -apple-system, system-ui, sans-serif; background: #0f1115; color: #e8eaf0; }
+  header { padding: 16px 20px; border-bottom: 1px solid #222; display: flex; gap: 12px; align-items: center; }
+  header h1 { font-size: 18px; margin: 0; }
+  header span { color: #8b93a7; font-size: 13px; }
+  main { display: flex; flex-direction: column; height: calc(100vh - 57px); }
+  #top { flex: 1 1 55%; display: flex; align-items: center; justify-content: center; background: #000; padding: 12px; min-height: 200px; }
+  #top video { width: 100%; max-width: 900px; max-height: 100%; border-radius: 8px; background: #000; }
+  #controls { display: flex; gap: 10px; align-items: center; padding: 12px 20px; border-top: 1px solid #222; border-bottom: 1px solid #222; background: #151924; flex-wrap: wrap; }
+  .btn { background: #2f6bff; color: #fff; border: 0; padding: 9px 14px; border-radius: 8px; cursor: pointer; font-size: 14px; display: inline-block; }
+  #stats { font-size: 13px; color: #aab2c5; }
+  #live { font-size: 13px; color: #7dffb0; font-variant-numeric: tabular-nums; }
+  #bottom { flex: 1 1 45%; padding: 12px 20px; min-height: 220px; display: flex; flex-direction: column; }
+  #bottom p.hint { margin: 0 0 8px; font-size: 12px; color: #8b93a7; }
+  #chartWrap { flex: 1; min-height: 180px; position: relative; }
+  #progress { font-size: 13px; color: #ffcf6e; }
+  #err { font-size: 13px; color: #ff6b6b; white-space: pre-wrap; }
+  input[type=file] { display: none; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Video Dynamics v2</h1>
+  <span>Top: player &nbsp;•&nbsp; Bottom: dynamicness graph</span>
+</header>
+<main>
+  <section id="top">
+    <video id="player" controls playsinline preload="auto"></video>
+  </section>
+  <div id="controls">
+    <label class="btn" for="file">Pick a video</label>
+    <input id="file" type="file" accept="video/*,.mp4,.mov,.mkv,.webm,.avi,.m4v" />
+    <span id="progress"></span>
+    <span id="stats">No video yet. Server: checking…</span>
+    <span id="live"></span>
+  </div>
+  <div id="controls2" style="padding:8px 20px;font-size:12px;color:#8b93a7;display:flex;gap:14px;align-items:center;flex-wrap:wrap;">
+    <label>Window:
+      <select id="win">
+        <option value="30">30s</option>
+        <option value="60" selected>60s follow</option>
+        <option value="120">2 min</option>
+        <option value="300">5 min</option>
+        <option value="0">Full video</option>
+      </select>
+    </label>
+    <label><input type="checkbox" id="follow" checked /> Follow playhead (graph moves)</label>
+    <label>Cut sensitivity:
+      <input id="thresh" type="number" value="27" min="5" max="60" step="1" style="width:52px;" />
+    </label>
+    <button class="btn" id="reanalyze" style="padding:5px 10px;font-size:12px;">Re-detect scenes</button>
+    <span id="err"></span>
+  </div>
+  <div id="exportbar" style="padding:8px 20px;font-size:12px;color:#8b93a7;display:flex;gap:10px;align-items:center;flex-wrap:wrap;border-top:1px solid #222;background:#10141d;">
+    <strong style="color:#cfd4e2;">Scene stills:</strong>
+    <span id="scenecount">No scenes yet.</span>
+    <label>Frame offset after cut (s): <input id="offset" type="number" value="0.25" min="0" max="2" step="0.05" style="width:56px;" /></label>
+    <button class="btn" id="dlzip" style="padding:5px 10px;font-size:12px;" disabled>Download ZIP of first frames</button>
+    <button class="btn" id="savefolder" style="padding:5px 10px;font-size:12px;" disabled>Pick folder &amp; save stills there</button>
+    <span id="expstatus"></span>
+  </div>
+  <div id="aibar" style="padding:8px 20px;font-size:12px;color:#8b93a7;display:flex;gap:10px;align-items:center;flex-wrap:wrap;border-top:1px solid #222;background:#141a26;">
+    <strong style="color:#cfd4e2;">Stickman agent:</strong>
+    <span id="modelname" title="Model used">nvidia nemotron-3-nano-omni (free)</span>
+    <label>OpenRouter key: <input id="apikey" type="password" placeholder="sk-or-…" style="width:170px;" autocomplete="off" /></label>
+    <label>Art style:
+      <select id="style"></select>
+    </label>
+    <input id="stylecustom" placeholder="or custom style…" style="width:150px;" />
+    <label title="Pause between images — free tier needs breathing room">Delay: <input id="aidelay" type="number" value="4" min="0" max="30" step="1" style="width:44px;" />s</label>
+    <button class="btn" id="aiprocess" style="padding:5px 10px;font-size:12px;" disabled>AI-process stills &amp; Download ZIP</button>
+    <button class="btn" id="airetry" style="padding:5px 10px;font-size:12px;display:none;">Retry failed (0)</button>
+    <span id="aistatus"></span>
+  </div>
+  <div style="padding:4px 20px;font-size:11px;color:#6b7390;background:#141a26;">
+    Key is only sent to your local Flask server, which forwards it to OpenRouter — never stored. Stickman frames become .txt prompts (same name), others stay .jpg. ZIP is built only after all frames are judged.
+  </div>
+  <div id="ailogwrap" style="padding:0 20px 8px;font-size:11px;color:#9aa3b8;background:#141a26;">
+    <div id="ailog" style="max-height:90px;overflow:auto;white-space:pre-wrap;"></div>
+  </div>
+  <section id="bottom">
+    <p class="hint">Follow mode shows a neat spaced-out window that scrolls with the video. Uncheck Follow or pick Full video to see everything. Click graph to seek.</p>
+    <div id="chartWrap"><canvas id="chart"></canvas></div>
+  </section>
+</main>
+<script>
+// v2 clean rewrite
+(function () {
+  var player = document.getElementById('player');
+  var fileInput = document.getElementById('file');
+  var progress = document.getElementById('progress');
+  var stats = document.getElementById('stats');
+  var live = document.getElementById('live');
+  var errBox = document.getElementById('err');
+  var winEl = document.getElementById('win');
+  var followEl = document.getElementById('follow');
+  var chart = null;
+  var analysis = null;
+  var playhead = 0;
+  var oldUrl = null;
+
+  function getWin() { return parseInt(winEl.value, 10) || 0; }
+
+  function applyWindow() {
+    if (!chart || !analysis) return;
+    var dur = analysis.duration || 0;
+    var w = getWin();
+    if (!followEl.checked || !w || dur <= w) {
+      chart.options.scales.x.min = 0;
+      chart.options.scales.x.max = dur;
+    } else {
+      var xmin = playhead - w * 0.3; // 30% behind, 70% ahead feels natural
+      if (xmin < 0) xmin = 0;
+      if (xmin + w > dur) xmin = Math.max(0, dur - w);
+      chart.options.scales.x.min = xmin;
+      chart.options.scales.x.max = xmin + w;
+    }
+  }
+  winEl.addEventListener('change', function () { applyWindow(); if (chart) { try { chart.update('none'); } catch (e) {} } });
+  followEl.addEventListener('change', function () { applyWindow(); if (chart) { try { chart.update('none'); } catch (e) {} } });
+
+  window.addEventListener('error', function (e) {
+    if (errBox) errBox.textContent = 'Page error: ' + (e.message || e.error);
+  });
+
+  fetch('/api/health').then(function (r) { return r.json(); }).then(function (j) {
+    stats.textContent = 'Server connected. Pick a video to start.';
+  }).catch(function (e) {
+    stats.textContent = 'Cannot reach server API. Is python app.py running? ' + e;
+  });
+
+  function interpMotion(t) {
+    if (!analysis) return 0;
+    var times = analysis.times, motion = analysis.motion;
+    if (!times.length) return 0;
+    if (t <= times[0]) return motion[0];
+    for (var i = 1; i < times.length; i++) {
+      if (t <= times[i]) {
+        var span = Math.max(1e-6, times[i] - times[i - 1]);
+        var f = (t - times[i - 1]) / span;
+        return motion[i - 1] * (1 - f) + motion[i] * f;
+      }
+    }
+    return motion[motion.length - 1];
+  }
+
+  function makeChart(times, motion, scenes) {
+    if (typeof Chart === 'undefined') {
+      throw new Error('Chart.js failed to load (CDN blocked?). Video still plays.');
+    }
+    if (chart) { chart.destroy(); chart = null; }
+    var lineData = [];
+    for (var i = 0; i < times.length; i++) lineData.push({ x: times[i], y: motion[i] });
+    var scenePts = [];
+    for (var j = 0; j < scenes.length; j++) scenePts.push({ x: scenes[j], y: 102 });
+
+    var playheadPlugin = {
+      id: 'playhead',
+      afterDatasetsDraw: function (c) {
+        var x = c.scales.x.getPixelForValue(playhead);
+        var area = c.chartArea;
+        var ctx = c.ctx;
+        ctx.save();
+        ctx.strokeStyle = '#ff3b30';
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(x, area.top);
+        ctx.lineTo(x, area.bottom);
+        ctx.stroke();
+        ctx.restore();
+      }
+    };
+
+    chart = new Chart(document.getElementById('chart'), {
+      type: 'line',
+      data: {
+        datasets: [
+          { label: 'Dynamicness (0-100)', data: lineData, borderColor: '#2f6bff', backgroundColor: 'rgba(47,107,255,.15)', fill: true, pointRadius: 0, borderWidth: 2, tension: 0.25, parsing: false, normalized: true, spanGaps: true },
+          { label: 'Scene cut', type: 'scatter', data: scenePts, backgroundColor: '#ff9f0a', pointStyle: 'triangle', pointRadius: 6, parsing: false }
+        ]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        animation: false,
+        parsing: false,
+        scales: {
+          x: { type: 'linear', min: 0, max: Math.max(1, analysis.duration || 1), title: { display: true, text: 'seconds', color: '#8b93a7' }, ticks: { color: '#8b93a7', maxTicksLimit: 12 }, grid: { color: '#222' } },
+          y: { min: 0, max: 110, ticks: { color: '#8b93a7' }, grid: { color: '#222' } }
+        },
+        plugins: { legend: { labels: { color: '#cfd4e2' } }, decimation: { enabled: true, algorithm: 'lttb' } }
+      },
+      plugins: [playheadPlugin]
+    });
+    applyWindow();
+
+    document.getElementById('chart').onclick = function (evt) {
+      if (!analysis || !chart) return;
+      var rect = evt.target.getBoundingClientRect();
+      var area = chart.chartArea;
+      var xPixel = evt.clientX - rect.left;
+      var frac = (xPixel - area.left) / Math.max(1e-6, area.right - area.left);
+      frac = Math.min(1, Math.max(0, frac));
+      var xmin = chart.options.scales.x.min || 0;
+      var xmax = chart.options.scales.x.max || analysis.duration;
+      var t = xmin + frac * (xmax - xmin);
+      player.currentTime = Math.min(player.duration || analysis.duration, Math.max(0, t));
+    };
+  }
+
+  var lastDraw = 0;
+  function tick(ts) {
+    playhead = player.currentTime || 0;
+    if (analysis && chart && ts - lastDraw > 100) {
+      lastDraw = ts;
+      live.textContent = 't=' + playhead.toFixed(2) + 's  dynamicness=' + interpMotion(playhead).toFixed(1);
+      try { applyWindow(); chart.update('none'); } catch (e) { /* ignore */ }
+    }
+    requestAnimationFrame(tick);
+  }
+  requestAnimationFrame(tick);
+
+  fileInput.addEventListener('change', function () {
+    var file = fileInput.files && fileInput.files[0];
+    if (!file) return;
+    lastFile = file;
+    analyzeFile(file);
+  });
+
+  var lastFile = null;
+  var threshEl = document.getElementById('thresh');
+  var reBtn = document.getElementById('reanalyze');
+  var sceneCountEl = document.getElementById('scenecount');
+  var offsetEl = document.getElementById('offset');
+  var zipBtn = document.getElementById('dlzip');
+  var folderBtn = document.getElementById('savefolder');
+  var expStatus = document.getElementById('expstatus');
+
+  function updateSceneUI() {
+    var aiBtn2 = document.getElementById('aiprocess');
+    if (!analysis) {
+      sceneCountEl.textContent = 'No scenes yet.';
+      zipBtn.disabled = true; folderBtn.disabled = true;
+      if (aiBtn2) aiBtn2.disabled = true;
+      return;
+    }
+    var nScenes = (analysis.scenes ? analysis.scenes.length : 0) + 1; // cuts + first scene
+    sceneCountEl.textContent = nScenes + ' scenes (' + analysis.scenes.length + ' cuts) — will save ' + nScenes + ' stills.';
+    zipBtn.disabled = false; folderBtn.disabled = false;
+    if (aiBtn2) aiBtn2.disabled = false;
+  }
+
+  reBtn.addEventListener('click', function () {
+    if (!lastFile) { errBox.textContent = 'Pick a video first.'; return; }
+    analyzeFile(lastFile);
+  });
+
+  function analyzeFile(file) {
+    errBox.textContent = '';
+    if (window.location.protocol === 'file:') {
+      progress.textContent = 'Open via http://127.0.0.1:8000 (run python app.py), not file://.';
+    }
+    try {
+      if (oldUrl) URL.revokeObjectURL(oldUrl);
+      oldUrl = URL.createObjectURL(file);
+      player.src = oldUrl;
+      player.load();
+      stats.textContent = 'Loaded ' + file.name + ' (' + (file.size / 1048576).toFixed(1) + ' MB) — playing + analyzing…';
+      var p = player.play();
+      if (p && p.catch) p.catch(function (e) { stats.textContent = 'Loaded ' + file.name + ' — press play. ' + (e && e.name || ''); });
+    } catch (e) {
+      progress.textContent = 'Video load error: ' + (e && e.message || e);
+      return;
+    }
+    progress.textContent = 'Analyzing… (uploading + motion detection)';
+    var fd = new FormData();
+    fd.append('video', file);
+    fd.append('threshold', threshEl.value || '27');
+    fetch('/api/analyze', { method: 'POST', body: fd }).then(function (res) {
+      return res.json().then(function (data) {
+        if (!res.ok) throw new Error((data && data.error) || 'Analysis failed');
+        return data;
+      });
+    }).then(function (data) {
+      analysis = data;
+      playhead = 0;
+      makeChart(data.times, data.motion, data.scenes);
+      progress.textContent = '';
+      stats.textContent = data.filename + ' | ' + data.duration + 's | avg ' + data.avg_motion + ' | peak ' + data.peak_motion + ' | ' + data.scenes.length + ' cuts (thresh ' + data.threshold + ')';
+      updateSceneUI();
+    }).catch(function (err) {
+      progress.textContent = '';
+      errBox.textContent = 'Analyze failed: ' + (err && err.message || err) + ' — video above should still play.';
+    }).finally(function () {
+      fileInput.value = '';
+    });
+  }
+
+  zipBtn.addEventListener('click', function () {
+    if (!analysis || !lastFile) return;
+    expStatus.textContent = 'Building ZIP… (re-uploads video, extracts ' + (analysis.scenes.length + 1) + ' frames)';
+    var fd = new FormData();
+    fd.append('video', lastFile);
+    fd.append('scenes', JSON.stringify(analysis.scenes || []));
+    fd.append('offset', offsetEl.value || '0.25');
+    fd.append('format', 'zip');
+    fetch('/api/export_frames', { method: 'POST', body: fd }).then(function (res) {
+      if (!res.ok) return res.json().then(function (d) { throw new Error((d && d.error) || 'Export failed'); });
+      return res.blob();
+    }).then(function (blob) {
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement('a');
+      a.href = url;
+      a.download = (analysis.filename || 'video').replace(/\.[^.]+$/, '') + '_scene_stills.zip';
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(function () { URL.revokeObjectURL(url); }, 5000);
+      expStatus.textContent = 'ZIP downloaded — unzip it into any folder.';
+    }).catch(function (e) { expStatus.textContent = 'Export failed: ' + (e && e.message || e); });
+  });
+
+  function b64ToBytes(b64) {
+    var bin = atob(b64.split(',')[1]);
+    var arr = new Uint8Array(bin.length);
+    for (var i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
+    return arr;
+  }
+
+  folderBtn.addEventListener('click', function () {
+    if (!analysis || !lastFile) return;
+    if (!window.showDirectoryPicker) {
+      expStatus.textContent = 'This browser cannot pick folders directly — use Download ZIP instead (Chrome/Edge support folder pick).';
+      return;
+    }
+    var dirHandle;
+    window.showDirectoryPicker().then(function (h) {
+      dirHandle = h;
+      expStatus.textContent = 'Extracting frames… (re-uploads video)';
+      var fd = new FormData();
+      fd.append('video', lastFile);
+      fd.append('scenes', JSON.stringify(analysis.scenes || []));
+      fd.append('offset', offsetEl.value || '0.25');
+      fd.append('format', 'json');
+      return fetch('/api/export_frames', { method: 'POST', body: fd });
+    }).then(function (res) {
+      return res.json().then(function (d) { if (!res.ok) throw new Error((d && d.error) || 'Export failed'); return d; });
+    }).then(function (d) {
+      var chain = Promise.resolve();
+      var done = 0;
+      d.images.forEach(function (img) {
+        chain = chain.then(function () {
+          return dirHandle.getFileHandle(img.name, { create: true }).then(function (fh) {
+            return fh.createWritable().then(function (w) {
+              return w.write(b64ToBytes(img.data)).then(function () { return w.close(); }).then(function () {
+                done++;
+                expStatus.textContent = 'Saved ' + done + '/' + d.images.length + ' → ' + img.name;
+              });
+            });
+          });
+        });
+      });
+      return chain.then(function () { expStatus.textContent = 'Done — saved ' + d.images.length + ' stills to picked folder.'; });
+    }).catch(function (e) {
+      if (e && e.name === 'AbortError') { expStatus.textContent = 'Folder pick cancelled.'; return; }
+      expStatus.textContent = 'Save failed: ' + (e && e.message || e);
+    });
+  });
+
+  // ---- Stickman agent panel ----
+  var apiKeyEl = document.getElementById('apikey');  var styleEl = document.getElementById('style');
+  var styleCustomEl = document.getElementById('stylecustom');
+  var aiBtn = document.getElementById('aiprocess');
+  var aiStatus = document.getElementById('aistatus');
+  var aiLog = document.getElementById('ailog');
+  try {
+    var savedKey = localStorage.getItem('openrouter_key') || '';
+    if (savedKey) apiKeyEl.value = savedKey;
+  } catch (e) {}
+  apiKeyEl.addEventListener('change', function () {
+    try { localStorage.setItem('openrouter_key', apiKeyEl.value); } catch (e) {}
+  });
+
+  fetch('/api/styles').then(function (r) { return r.json(); }).then(function (d) {
+    styleEl.innerHTML = '';
+    (d.styles || ['Anime']).forEach(function (s) {
+      var o = document.createElement('option'); o.value = s; o.textContent = s; styleEl.appendChild(o);
+    });
+    var mn = document.getElementById('modelname');
+    if (mn && d.model) mn.textContent = String(d.model).replace(':free', ' (free)');
+  }).catch(function () {
+    ['Anime','Watercolor','Cyberpunk Neon','Pixel Art','Oil Painting','Comic / Manga Ink'].forEach(function (s) {
+      var o = document.createElement('option'); o.value = s; o.textContent = s; styleEl.appendChild(o);
+    });
+  });
+
+  function aiLogLine(s) { aiLog.textContent += s + '\n'; aiLog.scrollTop = aiLog.scrollHeight; }
+  function aiSleep(ms) { return new Promise(function (res) { setTimeout(res, ms); }); }
+  function aiDelaySecs() {
+    var v = parseFloat((document.getElementById('aidelay') || {}).value || '4');
+    if (isNaN(v)) v = 4;
+    return Math.min(30, Math.max(0, v));
+  }
+  // Resume state: name -> {img, has, prompt, error}. Kept across retries.
+  var aiState = { images: [], byName: {}, style: 'Anime' };
+  var aiRetryBtn = document.getElementById('airetry');
+
+  function aiFailedCount() {
+    var n = 0;
+    Object.keys(aiState.byName).forEach(function (k) { if (aiState.byName[k].error) n++; });
+    return n;
+  }
+  function aiUpdateRetryBtn() {
+    var n = aiFailedCount();
+    aiRetryBtn.style.display = n ? '' : 'none';
+    aiRetryBtn.textContent = 'Retry failed (' + n + ')';
+    aiRetryBtn.disabled = !n;
+  }
+
+  function judgeOne(img, key, style) {
+    return fetch('/api/analyze_image', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ api_key: key, image: img.data, style: style, width: img.width, height: img.height, aspect: img.aspect, retries: 3 })
+    }).then(function (r) {
+      return r.json().then(function (j) { if (!r.ok) throw new Error((j && j.error) || 'Agent error'); return j; });
+    }).then(function (j) {
+      aiState.byName[img.name] = { img: img, has: !!j.has_stickman, prompt: j.prompt || '', error: '' };
+      aiLogLine((j.has_stickman ? '[STICKMAN → .txt] ' : '[keep .jpg] ') + img.name);
+    }).catch(function (e) {
+      aiState.byName[img.name] = { img: img, has: false, prompt: '', error: String((e && e.message) || e) };
+      aiLogLine('[ERROR kept .jpg] ' + img.name + ' — ' + ((e && e.message) || e));
+    });
+  }
+
+  function buildZipFromState() {
+    var names = Object.keys(aiState.byName);
+    aiStatus.textContent = 'Building ZIP only now (all ' + names.length + ' judged)…';
+    var zip = new JSZip();
+    var nTxt = 0, nJpg = 0;
+    names.forEach(function (nm) {
+      var r = aiState.byName[nm];
+      var base = r.img.name.replace(/\.[^.]+$/, '');
+      if (r.has && !r.error) {
+        zip.file(base + '.txt', 'STYLE: ' + aiState.style + '\nSOURCE: ' + r.img.name + ' (' + (r.img.aspect || '') + ')\n\n' + (r.prompt || ''));
+        nTxt++;
+      } else {
+        zip.file(r.img.name, b64ToBytes(r.img.data), { binary: true });
+        nJpg++;
+      }
+    });
+    var report = 'source: ' + (analysis.filename || '') + '\nstyle: ' + aiState.style + '\nmodel: nemotron-3-nano-omni (free)\n'
+      + 'scenes: ' + names.length + '\nstickman→txt: ' + nTxt + '\nkept jpg: ' + nJpg + '\n';
+    names.forEach(function (nm) {
+      var r = aiState.byName[nm];
+      report += (r.has && !r.error ? 'TXT ' : 'JPG ') + r.img.name + (r.error ? '  ERROR: ' + r.error : '') + '\n';
+    });
+    zip.file('_AI_REPORT.txt', report);
+    return zip.generateAsync({ type: 'blob' }).then(function (blob) {
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement('a');
+      a.href = url;
+      a.download = (analysis.filename || 'video').replace(/\.[^.]+$/, '') + '_ai_stills.zip';
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(function () { URL.revokeObjectURL(url); }, 5000);
+      aiStatus.textContent = 'Done — ZIP has ' + nJpg + ' jpg + ' + nTxt + ' txt prompts.';
+      aiLogLine('ZIP created with ' + nJpg + ' .jpg and ' + nTxt + ' .txt');
+    });
+  }
+
+  aiRetryBtn.addEventListener('click', function () {
+    var key = (apiKeyEl.value || '').trim();
+    if (!key) { aiStatus.textContent = 'Paste your OpenRouter key first.'; return; }
+    var failed = Object.keys(aiState.byName).filter(function (k) { return aiState.byName[k].error; });
+    if (!failed.length) return;
+    aiBtn.disabled = true; aiRetryBtn.disabled = true;
+    var delayMs = aiDelaySecs() * 1000;
+    var chain = Promise.resolve();
+    failed.forEach(function (nm, i) {
+      chain = chain.then(function () {
+        aiStatus.textContent = 'Retrying failed ' + (i + 1) + '/' + failed.length + ': ' + nm;
+        return judgeOne(aiState.byName[nm].img, key, aiState.style).then(function () {
+          if (i < failed.length - 1 && delayMs) return aiSleep(delayMs);
+        });
+      });
+    });
+    chain.then(function () {
+      aiUpdateRetryBtn();
+      return buildZipFromState();
+    }).catch(function (e) {
+      aiStatus.textContent = 'Retry failed: ' + ((e && e.message) || e);
+    }).finally(function () { aiBtn.disabled = false; aiUpdateRetryBtn(); });
+  });
+
+  aiBtn.addEventListener('click', function () {
+    if (!analysis || !lastFile) { aiStatus.textContent = 'Analyze a video first.'; return; }
+    var key = (apiKeyEl.value || '').trim();
+    if (!key) { aiStatus.textContent = 'Paste your OpenRouter key first.'; return; }
+    if (typeof JSZip === 'undefined') { aiStatus.textContent = 'JSZip failed to load (need internet).'; return; }
+    var style = (styleCustomEl.value || '').trim() || styleEl.value || 'Anime';
+    aiState = { images: [], byName: {}, style: style };
+    aiUpdateRetryBtn();
+    aiBtn.disabled = true;
+    aiLog.textContent = '';
+    aiStatus.textContent = 'Step 1/3: extracting ' + (analysis.scenes.length + 1) + ' stills…';
+    var fd = new FormData();
+    fd.append('video', lastFile);
+    fd.append('scenes', JSON.stringify(analysis.scenes || []));
+    fd.append('offset', offsetEl.value || '0.25');
+    fd.append('format', 'json');
+    fetch('/api/export_frames', { method: 'POST', body: fd }).then(function (res) {
+      return res.json().then(function (d) { if (!res.ok) throw new Error((d && d.error) || 'Frame extract failed'); return d; });
+    }).then(function (d) {
+      // Sequential, concurrency = 1, with polite delay (free tier has no headroom).
+      aiStatus.textContent = 'Step 2/3: agent judging 0/' + d.images.length + ' (1 at a time, ' + aiDelaySecs() + 's delay)…';
+      aiState.images = d.images;
+      var delayMs = aiDelaySecs() * 1000;
+      var chain = Promise.resolve();
+      d.images.forEach(function (img, idx) {
+        chain = chain.then(function () {
+          aiStatus.textContent = 'Step 2/3: agent judging ' + (idx + 1) + '/' + d.images.length + '… ' + img.name;
+          return judgeOne(img, key, style).then(function () {
+            if (idx < d.images.length - 1 && delayMs) return aiSleep(delayMs);
+          });
+        });
+      });
+      return chain;
+    }).then(function () {
+      aiStatus.textContent = 'Step 3/3: building ZIP only now (all judged)…';
+      aiUpdateRetryBtn();
+      return buildZipFromState();
+    }).catch(function (e) {
+      aiStatus.textContent = 'AI run failed: ' + ((e && e.message) || e);
+    }).finally(function () { aiBtn.disabled = false; aiUpdateRetryBtn(); });
+  });
+})();
+</script>
+</body>
+</html>
