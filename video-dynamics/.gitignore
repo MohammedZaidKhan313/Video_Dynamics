@@ -1,0 +1,15 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+
+# Runtime artifacts & uploads
+uploads/
+*.log
+
+# Environment & OS
+.env
+.DS_Store
